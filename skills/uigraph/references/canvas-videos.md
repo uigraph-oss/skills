@@ -34,8 +34,12 @@ has looked at the video yet.
 
 - **Open on the problem, already on screen.** The first second decides whether anyone stays. Start
   entrances before 0, like `at: -0.4`. Never open on a logo.
-- **Choose the picture people see first.** The Library shows the frame at 2.5 seconds. Set
-  `video: { poster: 6 }` to a time, in seconds, when the best frame is up.
+- **Choose the picture people see first.** Set `thumbnail: 6` to a time, in seconds, when the best
+  frame is up, or design a cover: `thumbnail: { template: canvas, nodes: [...] }` with one object
+  and at most six large words. It has to read at 300 pixels wide. See
+  [walkthroughs.md](walkthroughs.md#choose-the-thumbnail).
+- **Keep the drawing in its own file** in a repository, listed with `designPath:`, as
+  [walkthroughs.md](walkthroughs.md#where-the-file-goes) shows.
 - **Carry something over every cut.** The last frame of a scene and the first of the next share an
   object in the same place and size, or a colour that fills the frame. In the last half second,
   bring in the next scene's surroundings too, so the cut can't be seen. Put anything that crosses a
@@ -168,6 +172,9 @@ The parts:
   gives clean cuts, and `leadIn` and `tail` at 0 leave no pause around a scene.
 - **`templates`** holds what scenes share: `components` drawn with `use:`, and `vars`. `with:`
   gives a component its values.
+- **`vars`** on a scene holds the words and numbers it shows: `vars: { headline: Every fee, first }`,
+  drawn with `text: = vars.headline`. Then a person can change what the video says without reading
+  how it's drawn, and UIGraph keeps the two in separate files. A list works too: `each: = vars.rows`.
 - **`duration`** is each scene's length in seconds. Times inside a scene count from its start.
 - **`say`** adds narration. These videos usually play silent, on a page or in a feed, so the picture
   has to carry the point alone. With a voice, keep `duration` longer than the words take, about

@@ -135,6 +135,8 @@ docs:                           # optional
 
 videos:                         # optional
   - .uigraph/videos/login.yaml  # path to a video's YAML file (see references/walkthroughs.md)
+  - path: .uigraph/videos/refund/video.yaml          # or two files, when its scenes are drawn by hand
+    designPath: .uigraph/videos/refund/design.yaml
 
 costTags:                       # optional; see references/cost-tags-and-timeline.md
   - key: team                   # required: cloud tag key, matched exactly

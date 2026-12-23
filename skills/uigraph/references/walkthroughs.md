@@ -44,6 +44,43 @@ videos:
 The CLI names the video by its `title:`. Videos are not `docs:` entries, and a file that is not
 listed reaches nothing.
 
+Keep a video in one file. When its scenes are drawn by hand, with `canvas` or templates of its own,
+keep the drawing in a second file, listed the way a diagram's context is, so the story stays
+readable:
+
+```yaml
+videos:
+  - path: .uigraph/videos/refund/video.yaml
+    designPath: .uigraph/videos/refund/design.yaml
+```
+
+`video.yaml` has the story. Every word and number people see goes in the scene's `vars:`, and each of
+those scenes has an `id`:
+
+```text
+title: One refund, one click
+thumbnail: 6
+scenes:
+  - id: arrives
+    template: canvas
+    say: "A refund request arrives."
+    vars:
+      headline: A refund, asked for
+```
+
+`design.yaml` has only the look: `style:`, `templates:`, and under `scenes:` what each scene draws,
+by that `id`. It reads the words from the video, and has none of its own:
+
+```text
+scenes:
+  arrives:
+    camera: { zoom: 1.1 }
+    nodes:
+      - { text: = vars.headline, x: 960, y: 540, anchor: center, size: 120 }
+```
+
+A canvas scene with nothing in the design file is an error, and so is a field written in both.
+
 One video explains one flow. Checkout, sign-in, a deploy. A user who needs the whole system needs
 a map, not a film.
 
@@ -328,9 +365,8 @@ real incident there's no story about one.
   use `bullets` at most twice. Never drop or merge real content for variety.
 - **Move for a reason.** `zoom` goes into a detail, `slide` goes to the next step, `fade` changes
   the subject. Leave the rest as they are.
-- **Choose the thumbnail.** The Library shows the frame at 2.5 seconds, which is the opening card.
-  Set `video: { poster: 21 }` to a time, in seconds, in the middle of the scene that shows the
-  idea best. `uigraph-video timeline <video.yaml>` prints when each scene starts.
+- **Choose the thumbnail**, as [below](#choose-the-thumbnail). It decides whether anyone presses
+  play.
 - **Only use facts and numbers the repository or the user states**, exactly. Never estimate, fill
   in a value or make up a quote.
 
@@ -365,6 +401,33 @@ These vary a single scene without touching the brand:
 
 `layout: bold` turns a scene onto the brand colour. Keep it for one or two moments in a video.
 A layout a template does not have is a warning that lists the ones it does.
+
+## Choose the thumbnail
+
+The Library, link previews and the player show one picture until someone presses play. Without
+`thumbnail:` it's picked from the scenes. Choose it yourself, in one of these ways:
+
+```yaml
+thumbnail: 21 # the video's own frame at 21 seconds
+```
+
+```yaml
+thumbnail: # a cover, drawn in the video's style. Any template works, `canvas` too
+  template: title
+  title: Refunded in minutes
+```
+
+```yaml
+thumbnail: ./cover.png # a picture beside the video. 1280 × 720 is a good size
+```
+
+- **A strong frame is best** when the video has one: the scene that shows the idea, once everything
+  in it has arrived. `uigraph-video timeline <video.yaml>` prints when each scene starts.
+- **Design a cover** when no frame says what the video is about. Show the result, the number or the
+  screen it's about, with at most six large words that don't repeat the title: the title is already
+  written next to it.
+- **Judge it small.** In the Library it's about 300 pixels wide. The MCP's `get_video_stills` shows
+  it for a saved video. If you couldn't read it at that size, change it.
 
 ## Templates
 
@@ -475,11 +538,14 @@ uigraph-cli sync --api-url <url>   # self-hosted
 The video appears in Library, where it is narrated and rendered. Narration audio is cached by what
 it says, so re-syncing an unchanged file re-records nothing.
 
-**The title is the sync key.** Sync finds the video by its `title:`, so changing the title in the
-file adds a second video and leaves the old one. To rename one, rename it in UIGraph first, with
-the MCP's `update_video` (`title` and the new YAML), then sync the file with the same title. The
-same order applies to a video made through the MCP and later moved into the repository: create it,
-then commit the file with the identical title.
+**The file's path is the sync key.** Once synced, a video keeps its file, so its title can change on
+either side. The first sync finds a video already in UIGraph by its title: to move one made through
+the MCP or in Studio into the repository, commit a file with the identical title.
+
+**Edits in both places.** A synced video can be edited in Studio, which sends the edits back as a
+pull request when the repository is connected, or gives the files to commit. A sync skips a video
+whose files haven't changed since the last one. When they have, the repository's version becomes the
+video, and edits nobody published are kept in its version history.
 
 The one-line description on the Library card is set when the video is first created. Neither a
 sync nor `update_video` changes it; edit it in Studio.
@@ -495,8 +561,7 @@ walkthrough: login-and-sso
 # idea: zoom. From two ways in, down to the one row they both end at.
 title: How login and single sign-on work
 description: What happens between "Sign in" and a session, for passwords and for SSO.
-video:
-  poster: 46
+thumbnail: 46 # the row, once the camera is on it
 uses:
   diagram: login-and-sso
   api: uigraph-api
