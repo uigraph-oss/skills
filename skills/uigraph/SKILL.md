@@ -10,6 +10,8 @@ Pick the task from the user's request and read its reference before acting. When
 - **Create or update artifacts,** such as diagrams, APIs, database schemas, docs, test packs, and maps: [references/artifact-generation.md](references/artifact-generation.md).
 - **Plan, write, or change a walkthrough video,** including its brand and design:
   [references/walkthroughs.md](references/walkthroughs.md).
+- **Make a launch, announcement, promo or pitch video,** or any video with designed motion:
+  [references/canvas-videos.md](references/canvas-videos.md).
 - **Sync artifacts:** [references/sync.md](references/sync.md).
 - **Start, stop, restart, or check the local viewer:** [references/local-viewer.md](references/local-viewer.md).
 - **Run a Lens review:** [references/lens.md](references/lens.md).
