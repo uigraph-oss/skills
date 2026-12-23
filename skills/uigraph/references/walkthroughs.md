@@ -9,6 +9,9 @@ Write one when the user asks for a video, a walkthrough, a narrated explanation,
 flow. Offer one unasked only for a flow with a diagram. When asked for one where the flow has no
 artifacts, build it from template scenes with what the repository and the user state.
 
+For a launch, an announcement, a promo, a pitch, or a page worth showing off, make a designed video
+instead, with free-form motion: read [canvas-videos.md](canvas-videos.md).
+
 When priorities pull apart, facts and what the user asked come first, then the brand, then the
 design defaults below.
 
@@ -18,9 +21,10 @@ design defaults below.
 2. Ask only for what the video can't be made well without and you couldn't find, like numbers,
    screenshots, who it's for when that's unclear, or a brand asset they want. One question at a
    time, two at most, each with 2 to 4 short choices.
-3. Show the plan and wait for a yes: the title, the brand it will use, and one line per scene
-   saying what it shows and covers.
-4. Write the file, check it, and list it in `.uigraph.yaml`, along with any artifact it shows
+3. Find the idea (see [Find the idea](#find-the-idea)) before choosing any template.
+4. Show the plan and wait for a yes: the title, the idea in a sentence, the brand it will use,
+   and one line per scene saying what it shows and covers.
+5. Write the file, check it, and list it in `.uigraph.yaml`, along with any artifact it shows
    that isn't listed there yet.
 
 When the user has already authorized creation and supplied enough detail, proceed with the
@@ -257,36 +261,82 @@ style and pacing, and verify each fact against the new source.
 - **Engineer or technical writer:** follow the handoff with a synced diagram, an `endpoint`,
   a `sequence`, or a `record` connected to the relevant schema.
 
-## Scene rhythm
+## Find the idea
 
-A video of seven identical cards is correct and dull. These are the rules the app's own video
-writer follows; follow them too, so a walkthrough written in the repo looks like one written in
-Studio.
+Videos come out alike when each is written from the same outline: a bold line, a diagram, a list,
+a bold line. An idea is what makes this one worth watching, and it decides the scenes.
 
-- **Open with a hook.** A `statement`, a `stat`, an `announce`, a `quote`, a `pair`, or straight
-  into the diagram. Don't open on a list.
-- **Use a moment where the content has one.** `stat` for a number that matters, `quote` for
-  someone's words, `before-after` for a change, `pair` for two options, `announce` for something
-  new, `statement` for the one idea to remember. Most videos should have at least one.
-- **Show something in at least a third of the scenes** — a diagram, endpoint, table, code,
-  sequence or data scene — whenever the repository has one.
-- **Avoid the same template twice in a row.** Walking one diagram across several scenes is
-  fine, as are a how-to's consecutive steps: never drop or merge real content for variety. Use
-  `bullets` at most twice; prefer
-  `checklist`, `flow`, `pair` or `step` for lists.
-- **When something passes between parties** — requests, redirects, callbacks, tokens, events — use
-  a `sequence` scene rather than `flow`, so it draws them talking.
+1. **Pick one real case** from the repository or the user: a request, an order, a ticket, a
+   release. Follow that rather than describing the system in general.
+2. **Name the obvious version** in a sentence, the one any video on this subject would be. Don't
+   make that one.
+3. **See what's been done.** Read the newest files in `.uigraph/videos/`, and with the MCP
+   connected the workspace's three newest videos (`list_videos` puts the newest first, `get_video`
+   gives the YAML). Note each `# idea:` line, how it opens and how it ends.
+4. **Think of three ideas that work differently**, each from another row here, and say what the
+   viewer would see in each:
+
+   | Approach | What the video does |
+   |---|---|
+   | `follow-one` | Stays with one thing from start to finish. Each scene is where it is now and what changed about it. |
+   | `mystery` | Opens on a symptom or a question. Each scene adds a clue or rules something out, and the answer comes late. |
+   | `clock` | Tells one event in order of time, each scene a moment in it. Needs real times. |
+   | `two-sides` | Shows the same moment from two sides, like the customer's and the system's. |
+   | `without-it` | Shows the case going wrong, then the same case again with the fix in place. |
+   | `zoom` | Starts wide and moves closer until one row, field or line explains everything, or the reverse. |
+   | `adds-up` | Builds one thing, scene by scene, until it's complete: a record, a total, a checklist. |
+   | `one-decision` | Leads to a single fork, then shows where each way goes. |
+
+5. **Choose the one this subject suits best** that the newest videos didn't use. If your first
+   thought won, check it's the best and not only the first.
+6. **Write it down** under the first line of the file, so the next video can be different:
+
+   ```yaml
+   walkthrough: login-and-sso
+   # idea: zoom. From two ways in, down to the one row they both end at.
+   ```
+
+The idea arranges facts; it never adds any. Without real times there's no `clock`, and without a
+real incident there's no story about one.
+
+## Shape the scenes
+
+- **Join the scenes with "so", "but" or "then".** Say one of them between each scene and the next.
+  Where only "and also" fits, it's a list: cut a scene, or reorder them until one causes the next.
+- **Give it one turn**, the scene where something changes or is settled, and make that the
+  strongest scene. `layout: bold`, a new tone or a `zoom` belongs there and in few other places.
+- **Open inside the case**: the request arriving, the error, the number, the diagram already
+  moving. An opening card made from `intro` comes first, so a `statement` right after it repeats
+  what the card just said. Don't open on a list.
+- **End where it began, changed**: the same thing the first scene showed, now finished, fixed or
+  understood. Opening and closing on a `statement` is the shape most videos have already. With a
+  `recap`, no `summary` scene as well.
+- **One lead per scene.** Decide what the eye should land on. The rest supports it or goes: point
+  with `highlight`, `focus` or `when:`, and leave out items nobody needs to read.
+- **Pick the scene that acts out the point.** Cover the words: would the shape alone still say
+  what happens? If not, use another. Requests, redirects, callbacks, tokens and events passing
+  between parties are a `sequence`, not a `flow`. Moments are for real ones: `stat` for a number
+  that matters, `before-after` for a change, `quote` for someone's words.
+- **Show something in at least half the scenes**: a diagram, endpoint, table, code, sequence or
+  data scene, whenever the repository has one.
 - **Show numbers as data**: `dashboard` for several, `chart` over time, `breakdown` for parts of
-  a whole, `funnel` for stages, `goals` against targets, `delta` for one that moved.
+  a whole, `funnel` for stages, `goals` against targets, `delta` for one that moved. `delta` works
+  out the change and prints it ("3× faster"), so give it the same measure twice, never two
+  different things.
+- **Change the pace.** Follow a dense scene with a quiet one. Avoid the same template twice in a
+  row (walking one diagram across several scenes is fine, as are a how-to's consecutive steps) and
+  use `bullets` at most twice. Never drop or merge real content for variety.
+- **Move for a reason.** `zoom` goes into a detail, `slide` goes to the next step, `fade` changes
+  the subject. Leave the rest as they are.
+- **Choose the thumbnail.** The Library shows the frame at 2.5 seconds, which is the opening card.
+  Set `video: { poster: 21 }` to a time, in seconds, in the middle of the scene that shows the
+  idea best. `uigraph-video timeline <video.yaml>` prints when each scene starts.
 - **Only use facts and numbers the repository or the user states**, exactly. Never estimate, fill
   in a value or make up a quote.
-- **End deliberately**, on a `statement`, a `stat` or the diagram. With a `recap`, no `summary`
-  scene as well.
 
-By purpose: an explainer says why it matters, walks how it works, shows the pieces that matter and
-ends on what to remember. A how-to gives each step its own scene, in order, with a `callout`
-where there's a real warning. A pitch opens on the problem or the result and shows the product
-doing the work.
+By purpose: an explainer should leave the viewer able to explain it to someone else. A how-to
+gives each step its own scene, in order, with a `callout` where there's a real warning. A pitch
+opens on the problem or the result and shows the product doing the work.
 
 A `step` scene acts its step out, and fills what you leave empty with its own claims, like "All
 checks passed" or "Proof attached to the record". So use one only with the true detail its kind
@@ -395,9 +445,12 @@ check synced diagrams, endpoints and tables. With the earlier validator, check s
 names separately. Attach a new video to its owning service using `create_video` with
 `service_id`.
 
-Verify the opening, a dense scene and the ending on the UIGraph watch page. Confirm that the
-logo reads clearly, the visuals direct attention to the right detail, and the narration
-lands with that detail.
+Then look at it: the opening, the turn, a dense scene and the ending. The MCP's `get_video_stills`
+gives you a picture of each scene of a saved video, or of any times you name; without it, use the
+UIGraph watch page.
+Confirm that the logo reads clearly, the visuals direct attention to the right detail, and the
+narration lands with that detail. Find the weakest scene and fix it. If you can't do either,
+say so and name the scene the user should check first.
 
 Check these details even when a tool passes:
 
@@ -433,48 +486,47 @@ sync nor `update_video` changes it; edit it in Studio.
 
 ## A complete example
 
-Where the repository has these artifacts and states the thirty days:
+Where the repository has these artifacts and states the thirty days. The obvious version introduces
+both ways of signing in, one after the other. This one starts at the two doors and moves closer
+until a single row explains both:
 
 ```yaml
 walkthrough: login-and-sso
+# idea: zoom. From two ways in, down to the one row they both end at.
 title: How login and single sign-on work
 description: What happens between "Sign in" and a session, for passwords and for SSO.
+video:
+  poster: 46
 uses:
   diagram: login-and-sso
   api: uigraph-api
   db: uigraph
 
 scenes:
-  - template: statement
-    layout: bold
-    text: Two ways in, one kind of session.
-    say: "People sign in with a password or through their company's provider, and both roads end at exactly the same kind of session."
-
-  - diagram: { focus: [User, Session handler, Postgres] }
-    transition: zoom
-    say: "A password sign-in has three parts. The browser, the session handler in the API, and Postgres, where the account and its session live."
+  - diagram: { focus: [User, OIDC or SAML provider] }
+    say: "Two people are signing in right now. One types a password. The other is sent to their company's provider and never types one here."
 
   - endpoint: POST /api/v1/auth/login
-    say: "The browser posts the email and password here. The right pair gets a session token back, and a wrong password gets a four-oh-one."
+    transition: slide
+    say: "The first one's browser posts an email and a password. The right pair gets a session token back, and a wrong password gets a four-oh-one."
+
+  - diagram: { focus: [OIDC or SAML provider, Session handler] }
+    say: "But the second one brings an answer from someone else. So the session handler checks that answer itself before it trusts anything the answer claims."
 
   - table: user_sessions
     highlight: [token_hash, expires_at]
-    say: "Each session is one row here. Only a hash of the token is stored, so reading this table doesn't let anyone sign in as someone else."
-
-  - diagram: { focus: [OIDC or SAML provider] }
-    transition: slide
-    say: "Single sign-on adds one more part, the company's provider. The API checks the provider's answer itself before it trusts anything that answer claims."
+    transition: zoom
+    say: "Then both of them become the same thing, one row in this table. It keeps only a hash of the token, and the moment the session ends."
 
   - template: stat
-    layout: left
+    layout: bold
     label: Every session lasts
     value: 30 days
-    say: "From there the rules are the same for everyone. Whichever way they came in, the session lasts thirty days and then expires."
+    say: "That moment is thirty days away, for both of them. The row doesn't get longer because someone came through their company."
 
-  - template: statement
-    text: The way in changes. The session doesn't.
-    transition: fade
-    say: "So when you're debugging access, start from the session. How someone signed in only matters up to the moment that row was written."
+  - diagram: { focus: [User, Session handler, Postgres] }
+    transition: zoom
+    say: "So go back to those two people. When one of them can't get in, look for the row first, because how they signed in stopped mattering once it was written."
 ```
 
 ## Common mistakes
@@ -483,7 +535,9 @@ scenes:
 |---|---|
 | Inventing colours, a logo or a brand | The workspace style, or the brand the user or repository gives. |
 | Dropping the brand the user asked for | Set it at the top of this file. |
-| Seven cards of words | Show an artifact, sequence or data scene in at least a third of them. |
+| Choosing templates before there's an idea | [Find the idea](#find-the-idea), then pick the scenes that act it out. |
+| Opening and closing on a `statement` | Open inside the case; end on the same thing, changed. |
+| Seven cards of words | Show an artifact, sequence or data scene in at least half of them. |
 | One diagram scene with a 60-word `say` | Several scenes, each moving the camera somewhere new. |
 | Setting `duration` to pace the video | Write more or fewer words; the voice sets the length. |
 | Writing the file but not listing it under `videos:` | Only listed files sync. Do not add it under `docs:`. |
