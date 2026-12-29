@@ -70,6 +70,10 @@ Generated artifact paths must stay under `.uigraph/`:
 
 No entry in `docs` may be a copy of a pre-existing repository document. An existing document the user picked is referenced at its current path; remove any copy of it under `.uigraph/docs/`.
 
+## Doc Embed Checks
+
+- Every `[[diagram: Name]]`, `[[video: Name]]` and `[[api: Name]]` in a doc must name one artifact of the same config, as `references/docs.md` describes. With a service's name first, it must name an artifact in that service's config.
+
 ## Repository URL Checks
 
 - `service.repository.url` must come from the current git remote or an explicit user-provided URL.
