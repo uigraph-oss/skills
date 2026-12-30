@@ -43,6 +43,8 @@ Rel(execution, supply, "Publishes artifacts to", "OCI")
 
 That covers every element (`Person`, `Person_Ext`, `System`, `System_Ext`, `Container`, `ContainerDb`, `ContainerQueue`, `Component`), the boundaries (`System_Boundary`, `Container_Boundary`, `Enterprise_Boundary`, braces required), and the relationships. `BiRel` and the directional `Rel_U` / `Rel_D` / `Rel_L` / `Rel_R` / `Rel_Back` all work too.
 
+Automatic layout decides where elements go and which side a line leaves from, so the direction in `Rel_U` and the others, and `UpdateLayoutConfig`, only take effect with `autoLayout: false` in `.uigraph.yaml`. See Layout in `references/architecture-diagrams.md`.
+
 A `C4Container` diagram draws the system's own pieces as `Container`, `ContainerDb` or `ContainerQueue` with the technology filled in, never as bare `System` elements. People and third-party systems stay outside the boundary.
 
 ## Boundary Relationships

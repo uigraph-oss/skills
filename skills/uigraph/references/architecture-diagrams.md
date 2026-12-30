@@ -53,6 +53,15 @@ flowchart LR
 }
 ```
 
+## Layout
+
+A synced diagram is laid out automatically, so its lines and labels stay clear of the boxes. It follows the direction in the Mermaid file (`flowchart LR`, `TB` and so on), and the same files always give the same layout. Leave `autoLayout` out of `.uigraph.yaml` unless the user wants to control the layout:
+
+- **Turn it off:** `autoLayout: false` on the diagram's entry keeps the plain layout made from the Mermaid file. Needs a `uigraph-cli` newer than 1.0.11; older ones ignore it.
+- **Hold boxes in place:** adding or removing a node can move the others. To stop that, the user arranges the diagram in the UIGraph editor, uses **Export To Mermaid**, and commits both files. The exported `context.json` holds the positions, and a diagram with any saved position is never laid out automatically. Keep the `___position` values when editing such a file, and never write them by hand.
+
+Three kinds of diagram are not laid out automatically: sequence diagrams, flowcharts with a `subgraph` whose `direction` differs from the diagram's, and diagrams with more than 300 nodes and edges together.
+
 ## Context Behavior
 
 The converter uses context fields to change node types, add component fields, resolve icons, and style existing nodes. Do not add `groups` by default; most diagrams should use nodes and edges only.
