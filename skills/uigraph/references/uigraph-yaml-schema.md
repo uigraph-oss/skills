@@ -93,6 +93,7 @@ architectureDiagrams:           # optional
   - name: Request Flow          # required
     path: .uigraph/diagrams/request-flow/request-flow.mmd  # required
     contextPath: .uigraph/diagrams/request-flow/context.json  # optional
+    autoLayout: true            # optional: on by default; false keeps the plain Mermaid layout
 
 databases:                      # optional
   - name: app                   # required
