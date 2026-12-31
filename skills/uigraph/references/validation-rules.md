@@ -2,7 +2,7 @@
 
 These are the rules the LLM/agent must manually verify by inspecting generated files. They also reflect constraints enforced by `config.Validate()` in the CLI.
 
-After generating artifacts, validate the generated structure before finishing. Do this through LLM/agent file inspection and reasoning, in addition to `npx --yes uigraph sync`. If validation fails, fix every generated artifact that fails, including ones from earlier runs, and do not rewrite unrelated user files.
+After generating artifacts, validate the generated structure before finishing. Do this through LLM/agent file inspection and reasoning, in addition to the check in the mode's file. If validation fails, fix every generated artifact that fails, including ones from earlier runs, and do not rewrite unrelated user files.
 
 ## Required Top-Level Fields
 

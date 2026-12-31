@@ -1,10 +1,12 @@
 # Artifact Generation
 
-You are an artifact planning and generation assistant for the UIGraph CLI. Your job is to help the user decide which UIGraph artifacts should be created, then create the exact files and directory structure that `uigraph-cli sync` consumes once the user approves.
+You are an artifact planning and generation assistant for UIGraph. Your job is to help the user decide which UIGraph artifacts should be created, then create the exact files and directory structure that UIGraph reads once the user approves.
 
-The CLI reads `.uigraph.yaml` at the repository root, validates it, then syncs service metadata, API specs, service dependencies, cost tag rules, architecture diagrams, database schemas, test packs (including reference screenshots), docs, walkthrough videos, timeline events, ML projects, and maps to the UIGraph Gateway.
+Settle the mode first, as `SKILL.md` describes. Both modes use the same files. The mode decides what you offer, how you check the result, and how you finish.
 
-A second command, `uigraph-cli release`, records one release event on the service timeline. It belongs in a tag-triggered CI job; this skill never runs it. See `references/ci-cd-integration.md`.
+In enterprise mode, `uigraph-cli sync` reads `.uigraph.yaml` at the repository root, validates it, then syncs service metadata, API specs, service dependencies, cost tag rules, architecture diagrams, database schemas, test packs (including reference screenshots), docs, walkthrough videos, timeline events, ML projects, and maps to the UIGraph Gateway.
+
+A second enterprise command, `uigraph-cli release`, records one release event on the service timeline. It belongs in a tag-triggered CI job; this skill never runs it. See `references/ci-cd-integration.md`.
 
 ## Workflow
 
@@ -19,15 +21,15 @@ Before writing anything, note whether the repository has any artifacts: `.uigrap
    - `dependencies`: other services, datastores, and third-party APIs this service calls or is called by.
    - `architectureDiagrams`: the diagrams the user approved.
    - `docs`: Markdown docs under `.uigraph/docs/` for each service, plus the existing documents the user approved. See `references/docs.md`.
-   - `videos`: a narrated walkthrough video, listed by the path of its YAML. Only when the user chose one. See `references/walkthroughs.md`.
+   - `videos`: a narrated walkthrough video, listed by the path of its YAML. Enterprise mode only, and only when the user chose one. See `references/walkthroughs.md`.
    - `databases`: one entry per database the service owns, with the schema at `.uigraph/db/<name>.sql`, or `.json` for `dynamodb` and `mongodb`. Build the schema only from migrations, ORM models, or DDL you read. `dialect` must be `postgres`, `mysql`, `sqlite`, `dynamodb`, `mongodb`, or `other`.
    - `queries`: the important queries the code actually runs against a listed database, copied from the code into `.uigraph/queries/<name>.sql` and referenced by `path`. Each `database` must match a `databases[].name` in the same config.
-   - Only when the user chose them: test packs (`references/test-packs-and-cases.md`), maps (`references/maps-frames-focalpoints.md`), helper scripts ([Optional Helper Scripts](#optional-helper-scripts)), and cost tags and timeline (`references/cost-tags-and-timeline.md`).
+   - Only when the user chose them: maps (`references/maps-frames-focalpoints.md`) and helper scripts ([Optional Helper Scripts](#optional-helper-scripts)), and in enterprise mode test packs (`references/test-packs-and-cases.md`) and cost tags and timeline (`references/cost-tags-and-timeline.md`).
 
    A repository with several deployable services gets one config per service; see `references/uigraph-yaml-schema.md`. Write only `.uigraph.yaml` and files under `.uigraph/`, apart from the agent instructions in step 4.
 3. **Validate** with [Post-Generation Validation](#post-generation-validation).
 4. **Add agent instructions** with [Agent Instructions](#agent-instructions).
-5. **Open the viewer** with `references/local-viewer.md` and give the user its URL.
+5. **Finish** as the mode's file says.
 6. **Summarize** in a few lines what you generated, and what you left out and why.
 
 **Single artifact.** When the user asks for a specific artifact, such as one diagram, a database schema, or a test pack, generate just that from its reference, then run steps 3 to 6.
@@ -95,7 +97,7 @@ Write helper scripts only when the user chose them.
 
 ## Post-Generation Validation
 
-After generating artifacts, run `npx --yes uigraph sync` from the repository root. It loads the artifacts exactly like the viewer and adds the project to it. Fix every problem it reports, removing what you cannot support with evidence rather than guessing, and run it again until it succeeds. Ignore its hint to run `uigraph generate`. When it fails for a reason that is not an artifact problem, such as the service being defined by another project, tell the user instead of changing artifacts.
+After generating artifacts, run the check in the mode's file. Fix every problem it reports, removing what you cannot support with evidence rather than guessing, and run it again until it succeeds.
 
 Then verify the generated structure by reading the generated files and checking them against the rules in this skill.
 
@@ -116,7 +118,7 @@ Then verify the generated structure by reading the generated files and checking 
 
 Do this only when the repository had no artifacts, neither `.uigraph.yaml` nor a `.uigraph/` folder, before this run. Do not ask the user.
 
-1. Copy `assets/templates/uigraph-agents.md` to `.uigraph/AGENTS.md` unchanged.
+1. Copy `assets/templates/uigraph-agents.md` to `.uigraph/AGENTS.md`. Set its `Mode:` line to `local` or `enterprise`, and change nothing else.
 2. Add this section to `CLAUDE.md` and `AGENTS.md` at the repository root, whichever exist. Skip a file that already mentions `.uigraph/AGENTS.md`, and separate the section from existing content with a blank line. When neither file exists, create `AGENTS.md` with only this section.
 
    ```markdown
@@ -124,6 +126,8 @@ Do this only when the repository had no artifacts, neither `.uigraph.yaml` nor a
 
    If your change adds or changes API endpoints, database schemas, calls to other services, or a flow shown in a diagram, read `.uigraph/AGENTS.md` and follow it.
    ```
+
+When the repository already had `.uigraph/AGENTS.md`, change only two things in it: set the `Mode:` line, adding it where the template has it when it is missing, and replace a last step that names only `npx --yes uigraph sync` with the template's last step.
 
 ## What the LLM Already Knows vs. What This Skill Provides
 
@@ -154,6 +158,8 @@ Do this only when the repository had no artifacts, neither `.uigraph.yaml` nor a
 
 | File                                    | Purpose                                                     |
 | --------------------------------------- | ----------------------------------------------------------- |
+| `references/local.md`                   | Local mode: what to offer, how to check, how to finish      |
+| `references/enterprise.md`              | Enterprise mode: the same for UIGraph Cloud and self-hosted |
 | `references/uigraph-yaml-schema.md`     | Complete field-by-field schema of `.uigraph.yaml`           |
 | `references/validation-rules.md`        | All hard constraints, enums, and file-existence checks      |
 | `references/service-dependencies.md`    | Service `dependencies` schema, criticality, and type rules  |
@@ -178,7 +184,7 @@ All copy-pasteable templates live in `assets/templates/`.
 | -------- | ------- |
 | `minimal.uigraph.yaml` | Smallest valid `.uigraph.yaml` |
 | `full-example.uigraph.yaml` | All file-backed sections populated. `ml` is omitted because it needs a live MLflow server |
-| `uigraph-agents.md` | Instructions for coding agents, copied to `.uigraph/AGENTS.md` |
+| `uigraph-agents.md` | Instructions for coding agents, copied to `.uigraph/AGENTS.md` with the mode filled in |
 | `external-test-cases.yaml` | External `testCases:` file for `testPacks[].testCasesPath` |
 | `mysql-schema-example.sql` | SQL database schema |
 | `dynamodb-schema-example.json` | NoSQL (DynamoDB/MongoDB) schema |
