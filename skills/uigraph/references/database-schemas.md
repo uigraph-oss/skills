@@ -25,7 +25,7 @@ databases:
     schemaPath: .uigraph/db/dynamo-schema.json
 ```
 
-Database schema files must be generated under `.uigraph/db/`.
+Database schema files must be generated under `.uigraph/db/`. In hub mode, use the repository's own schema file where it has one.
 
 - For SQL dialects (`postgres`, `mysql`, `sqlite`, `other` when SQL-like), generate a raw `.sql` file.
 - For NoSQL dialects (`dynamodb`, `mongodb`), generate a structured `.json` file.
