@@ -1,5 +1,7 @@
 # Walkthrough Videos
 
+For a video on UIGraph Hub, read "Videos and tutorials" in `references/hub.md` first. Images, looks, and brand work differently there.
+
 A walkthrough is a narrated video that explains one flow, mostly with the repository's own
 artifacts. A scene that names a diagram, an endpoint or a table holds no picture: it is drawn from
 that artifact every time the video is made. Rename a component and the next

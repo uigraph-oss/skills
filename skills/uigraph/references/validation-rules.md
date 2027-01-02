@@ -63,7 +63,7 @@ Generated artifact paths must stay under `.uigraph/`:
 - `apis[*].path` must be under `.uigraph/openapi/` when generated.
 - `architectureDiagrams[*].path` must be under `.uigraph/diagrams/` when generated.
 - `architectureDiagrams[*].contextPath` must be under `.uigraph/diagrams/` when generated.
-- `databases[*].schemaPath` must be under `.uigraph/db/`.
+- `databases[*].schemaPath` must be under `.uigraph/db/`, except in hub mode, where it can be the repository's own schema file.
 - `docs[*].path` must be under `.uigraph/docs/` when generated.
 - `maps[*].frames[*].imagePath` must be under `.uigraph/maps/` when generated.
 - `testPacks[*].testCases[*].screenshots[*]` must be under `.uigraph/tests/screenshots/` when generated.
@@ -84,8 +84,8 @@ No entry in `docs` may be a copy of a pre-existing repository document. An exist
 ## Database Schema File Checks
 
 - Database artifact type must match discovered project evidence or explicit user input. Do not generate both SQL and NoSQL by default.
-- SQL dialects (`postgres`, `mysql`, `sqlite`, `other` when SQL-like) must use `.sql` files under `.uigraph/db/`.
-- NoSQL dialects (`dynamodb`, `mongodb`) must use `.json` files under `.uigraph/db/`.
+- SQL dialects (`postgres`, `mysql`, `sqlite`, `other` when SQL-like) must use `.sql` files.
+- NoSQL dialects (`dynamodb`, `mongodb`) must use `.json` files.
 - `databases[*].schemaPath` must point to a file extension that matches the declared dialect.
 
 ## Helper Script Checks

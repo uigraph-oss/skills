@@ -22,7 +22,8 @@ Update artifacts only when your change does one of these. For any other change, 
 1. Read `.uigraph.yaml`, and `.uigraph/services/*.yaml` when the change is in another service. They list every artifact and its file. Open only the files your change affects, and do not explore the rest of `.uigraph/`.
 2. Change only what your code change made wrong. Keep the existing structure, names, and order.
 3. Base every change on code you read. Never invent endpoints, dependencies, tables, or flows.
-4. In diagrams, never write `style`, `classDef`, `class`, `linkStyle`, or colors.
-5. Check your change and fix every problem reported. In `local` mode, run `npx --yes uigraph sync`. In `enterprise` mode, run `npx --yes uigraph@latest check`, and leave syncing to the CI pipeline.
+4. When `.uigraph.yaml` has a `hub:` line other than `hub: false`, these files are on a public page. Never put private names, customers, internal addresses, or keys in them, and never add or change that line yourself.
+5. In diagrams, never write `style`, `classDef`, `class`, `linkStyle`, or colors.
+6. Check your change and fix every problem reported. In `local` mode, run `npx --yes uigraph sync`. In `enterprise` mode, run `npx --yes uigraph@latest check`, and leave syncing to the CI pipeline.
 
 When you are not sure whether your change affects an artifact, leave the artifact as it is and say so in your summary.

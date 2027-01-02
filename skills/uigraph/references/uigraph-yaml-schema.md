@@ -38,7 +38,7 @@ Use this file as the source of truth before generating `.uigraph.yaml`. Do not i
 
 ## Multiple Services
 
-A repository with several deployable services keeps the main service in `.uigraph.yaml` and gives every other service its own config at `.uigraph/services/<service-name>.yaml`, using the same schema. Paths in every config are relative to the repository root. Each config's `dependencies` names other services by their exact `service.name`.
+A repository with several deployable services keeps the main service in `.uigraph.yaml` and gives every other service its own config at `.uigraph/services/<service-name>.yaml`, using the same schema. Paths in every config are relative to the repository root. Each config's `dependencies` names other services by their exact `service.name`. UIGraph Hub reads only `.uigraph.yaml`; see `references/hub.md`.
 
 ## Canonical Structure
 
