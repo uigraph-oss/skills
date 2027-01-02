@@ -8,6 +8,8 @@ Where another reference says something else, this file wins.
 
 Use this mode only when the user asks for UIGraph Hub. Never suggest it, and never choose it because a repository is public.
 
+Do these steps first, before you read another reference or explore the repository.
+
 1. **Find the repository.** Take `OWNER/REPO` from the `origin` remote. When there is an `upstream` remote too, `origin` may be a fork, so ask which one the page is for. The hub takes only repositories on `github.com`.
 2. **Check that it is public,** as a stranger would see it:
 
@@ -16,7 +18,7 @@ Use this mode only when the user asks for UIGraph Hub. Never suggest it, and nev
    ```
 
    Only `200` means public. Never use `gh`, a token, or the user's own word instead, because signing in makes a private repository look reachable.
-3. **When it is not public, or you cannot tell, stop.** Write nothing for the hub. Say that the hub is only for public repositories, and offer local mode, where the files stay on the user's machine.
+3. **When it is not public, or you cannot tell, stop.** Write nothing for the hub. Say what GitHub answered, where `404` means that the repository is private or the address is wrong, and that the hub is only for public repositories. Ask whether they want local mode instead, where the files stay on their machine. On a yes, the mode is settled as local.
 
 Never do any of these, even when they would make the page work:
 
@@ -37,13 +39,19 @@ Never write any of these, even when a public file has them:
 - internal addresses, email addresses, or links to private tools such as Slack and Jira
 - anything you did not read in the code, and any claim that the project is safe, secure, or approved by someone
 
+To tell whether another repository that a file names is public, use the check above on it. When public code depends on something private, describe it in general words, like "Billing API", without its repository or internal name.
+
+The page also shows the repository's own files that you point to, like a README, as they are. When one has a key, an internal address, or the name of something private, say what it is and ask whether to leave that file out. Public contact addresses and credits in it are fine. Never change the file yourself to get around it.
+
 ## What to create
+
+Ask what to create as `references/confirmation-workflow.md` describes, without the things listed at the end of this section. That answer only settles which files you write. Whether they may be public is a second question, which comes later under [Ask before it can be public](#ask-before-it-can-be-public).
 
 Everything goes in the one `.uigraph.yaml` at the root, and the files it names. The hub never reads `.uigraph/services/`. For several services, describe the main one and show the others as boxes in its diagrams and as `dependencies`.
 
 - **`service`:** the name, category, and description. Take `repository.url` from the `OWNER/REPO` you checked. For `ownership.team`, use the owner's name on GitHub, because the hub does not show it. Leave out `integrations`.
 - **`architectureDiagrams`:** a few good ones. Name the main one "System context" or end its name with "overview", because the page opens with it.
-- **`apis`, `databases`, and `docs`:** point to the repository's own files, wherever they are, so that the page stays true when they change. Write a file under `.uigraph/` only for what the repository does not have. An API spec has to be one file: the hub does not follow references to other files. List docs in the order to read them.
+- **`apis`, `databases`, and `docs`:** point to the repository's own files, wherever they are, so that the page stays true when they change. Write a file under `.uigraph/` only for what the repository does not have, and a new doc only for something its own docs do not explain. An API spec has to be one file: the hub does not follow references to other files. List docs in the order to read them.
 - **`dependencies`:** only the ones that public code shows.
 - **`maps`:** only when the repository has real screenshots, as PNG, JPEG, GIF, or WebP. Not SVG. Check that no screenshot shows real people or data.
 
