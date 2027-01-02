@@ -99,7 +99,7 @@ To hide only the security part, write `hub: { security: false }` instead, which 
 
 Do not commit, push, or open a pull request unless the user asks. Tell them what is left to do:
 
-1. Commit `.uigraph.yaml` and `.uigraph/`, and merge them into the default branch.
+1. Commit `.uigraph.yaml` and `.uigraph/`, and merge them into the default branch. Name any other files that are not committed, and say to keep them out of that commit, since it will be public.
 2. Open `https://hub.uigraph.app/OWNER/REPO` and press **Publish this page**.
 3. From then on the page follows those files, usually within an hour. Changing the line to `hub: false` takes the page down.
 
