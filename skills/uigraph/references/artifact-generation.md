@@ -26,9 +26,9 @@ Before writing anything, note whether the repository has any artifacts: `.uigrap
    - `queries`: the important queries the code actually runs against a listed database, copied from the code into `.uigraph/queries/<name>.sql` and referenced by `path`. Each `database` must match a `databases[].name` in the same config.
    - Only when the user chose them: maps (`references/maps-frames-focalpoints.md`) and helper scripts ([Optional Helper Scripts](#optional-helper-scripts)), and in enterprise mode test packs (`references/test-packs-and-cases.md`) and cost tags and timeline (`references/cost-tags-and-timeline.md`).
 
-   A repository with several deployable services gets one config per service; see `references/uigraph-yaml-schema.md`. Write only `.uigraph.yaml` and files under `.uigraph/`, apart from the agent instructions in step 4.
+   A repository with several deployable services gets one config per service. See `references/uigraph-yaml-schema.md`. Write only `.uigraph.yaml` and artifact files under `.uigraph/`. Handle agent instruction files in step 4.
 3. **Validate** with [Post-Generation Validation](#post-generation-validation).
-4. **Add agent instructions** with [Agent Instructions](#agent-instructions).
+4. **Ask before writing agent instructions** with [Agent Instructions](#agent-instructions).
 5. **Finish** as the mode's file says.
 6. **Summarize** in a few lines what you generated, and what you left out and why.
 
@@ -117,10 +117,12 @@ Then verify the generated structure by reading the generated files and checking 
 
 ## Agent Instructions
 
-Skip this in hub mode, unless the user asks for it. Otherwise, do this only when the repository had no artifacts, neither `.uigraph.yaml` nor a `.uigraph/` folder, before this run. Do not ask the user.
+Skip this in hub mode unless the user asks for agent instructions. Determine which files would change before asking. Use the question tool as `SKILL.md` describes to ask a separate approval question that lists each repository-relative path, says whether it will be created or edited, and summarizes the change. Explain that these files guide future coding agents. Offer to skip the changes by default. Write only the changes the user explicitly approves. If the user declines, leaves the question unanswered, or gives an ambiguous answer, skip the unapproved writes and continue with the authorized artifact work. Skip the question when there are no changes to propose. Ask only once per proposed change in the current task.
+
+For a repository that had neither `.uigraph.yaml` nor a `.uigraph/` folder before the run, propose these changes:
 
 1. Copy `assets/templates/uigraph-agents.md` to `.uigraph/AGENTS.md`. Set its `Mode:` line to `local` or `enterprise`, and change nothing else.
-2. Add this section to `CLAUDE.md` and `AGENTS.md` at the repository root, whichever exist. Skip a file that already mentions `.uigraph/AGENTS.md`, and separate the section from existing content with a blank line. When neither file exists, create `AGENTS.md` with only this section.
+2. Add this section to `CLAUDE.md` and `AGENTS.md` at the repository root, whichever exist. Skip a file that already mentions `.uigraph/AGENTS.md`, and separate the section from existing content with a blank line. When neither file exists, propose creating `AGENTS.md` with only this section. Add the section only if `.uigraph/AGENTS.md` exists or its creation is also approved.
 
    ```markdown
    ## UIGraph
@@ -128,7 +130,7 @@ Skip this in hub mode, unless the user asks for it. Otherwise, do this only when
    If your change adds or changes API endpoints, database schemas, calls to other services, or a flow shown in a diagram, read `.uigraph/AGENTS.md` and follow it.
    ```
 
-When the repository already had `.uigraph/AGENTS.md`, change only two things in it: set the `Mode:` line, adding it where the template has it when it is missing, and replace a last step that names only `npx --yes uigraph sync` with the template's last step.
+When the repository already had `.uigraph/AGENTS.md`, propose only the applicable edits to that file. Add the `Mode:` line if missing, update it when the user requests a lasting mode change, or replace a last step that names only `npx --yes uigraph sync` with the template's last step. These edits require the same explicit approval before writing.
 
 ## What the LLM Already Knows vs. What This Skill Provides
 

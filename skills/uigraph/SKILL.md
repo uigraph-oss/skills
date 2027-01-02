@@ -7,6 +7,8 @@ description: Plans and generates UIGraph artifacts, syncs them to the local view
 
 Pick the task from the user's request and read its reference before acting. When the request matches no task, ask what they want to do with UIGraph.
 
+Before creating or editing any `AGENTS.md` or `CLAUDE.md`, including `.uigraph/AGENTS.md`, follow the [Agent Instructions approval step](references/artifact-generation.md#agent-instructions). Approval to generate artifacts or select a mode does not cover these files.
+
 - **Create or update artifacts,** such as diagrams, APIs, database schemas, docs, test packs, and maps: [references/artifact-generation.md](references/artifact-generation.md).
 - **Plan, write, or change a walkthrough video,** including its brand and design:
   [references/walkthroughs.md](references/walkthroughs.md).
@@ -35,7 +37,7 @@ When the user did not ask for the hub, take the first of these that answers it:
 3. The repository: a CI pipeline that runs `uigraph-cli`, or a `.uigraph.yaml` with `testPacks`, `videos`, `costTags`, `timeline`, or `ml`, means enterprise.
 4. Otherwise ask the user, before you explore the repository. When the UIGraph MCP is connected, put enterprise first and recommend it.
 
-Ask at most once. When `.uigraph/AGENTS.md` exists without a `Mode:` line, or with one the user has just overruled for good, set it as [references/artifact-generation.md](references/artifact-generation.md#agent-instructions) describes. A request to open the viewer or run Lens needs no mode, and does not change it. Hub mode is never saved as the `Mode:`.
+Ask about mode at most once. When `.uigraph/AGENTS.md` exists without a `Mode:` line, or with one the user has just overruled for good, propose saving the mode through the [Agent Instructions approval step](references/artifact-generation.md#agent-instructions). Use the selected mode for the current task regardless of whether the user approves saving it. A request to open the viewer or run Lens needs no mode, and does not change it. Hub mode is never saved as the `Mode:`.
 
 **Files that are already public.** When `.uigraph.yaml` has a `hub:` line other than `hub: false`, whatever you write goes on a public page once it is merged. In any mode, first read "What you may use" in [references/hub.md](references/hub.md#what-you-may-use) and follow it, and tell the user that the change will be public.
 
