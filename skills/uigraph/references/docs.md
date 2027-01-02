@@ -57,7 +57,7 @@ On a line of its own, an artifact is drawn in full. In a sentence, it is a link.
 | `[[diagram: Service / Name]]` | An artifact of another service, for every kind |
 
 - Use this in docs you write under `.uigraph/docs/`. Never add it to an existing repository document unless the user asks: GitHub and editors show it as typed.
-- The local viewer shows it as typed too. Use it only when the project syncs to UIGraph Cloud or a self-hosted gateway, or the user asks for it.
+- The local viewer shows it as typed too. Use it only in enterprise mode, or when the user asks for it.
 - When a doc describes a flow that has a diagram, show that diagram instead of drawing the flow again in a Mermaid block. Introduce it with a sentence that says what it shows.
 - Copy names from `.uigraph.yaml` and the spec files. Name another service's artifact only when you have read that service's config; never guess one.
 - Don't put one in a heading, a link or code. It is not shown there.
