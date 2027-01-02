@@ -6,7 +6,7 @@ Full generation plans first, asks the user one round of questions, in as many to
 
 1. Explore the repository and plan the candidates.
 2. Ask the user what to generate, in one round of questions.
-3. Generate what the user approved. The answer is the approval: do not propose a final plan or wait for a `Generate` word. Ask again only as described in [Ask the User](#ask-the-user).
+3. Generate what the user approved. The answer approves the artifacts, so proceed without another generation confirmation. Follow [Ask the User](#ask-the-user) for incomplete answers and the separate [Agent Instructions approval step](artifact-generation.md#agent-instructions) for any proposed `AGENTS.md` or `CLAUDE.md` changes.
 
 ## Files You Never Read
 
